@@ -18,7 +18,7 @@ Agent 能看你的电脑就先只读识别系统、梯子名称和版本。装�
 
 ## 第二步，按这款梯子能做的事来设置
 
-先查对应系统和版本的官方说明，沿用你已经选好的保护范围。**只想保护指定程序时，其他软件仍要能联网。** 若某个开关会让整台电脑断网，Agent 应说明影响。你接受并确认具体改动后才备份、修改。你只接受按程序保护，就保留原开关，继续能做的检查。
+先查对应系统和版本的官方说明，再核对本机生效的规则。**只想保护指定程序时，其他软件仍要能联网。** 如果客户端只有整机开关，Agent 会继续查本机能否给目标程序单独设出站规则。已有你的具体许可，就备份、补齐规则并读回生效值。需要新的许可时，Agent 会说清要改哪个程序、影响和回退方法，请你确认。安装新软件或改用整机保护也要得到你的明确同意。
 
 **有可能影响日常上网或让聊天掉线的改动，先留一张离线恢复卡。** 请 Agent 写下原模式、节点、本次要改的设置，以及失联后谁能在本机点哪里恢复。每改好一项就勾一项，失联时按卡片恢复已生效的改动。只读核对可以直接进行。[Mac 回退清单](#mac-rollback)
 
@@ -35,10 +35,10 @@ Agent 能看你的电脑就先只读识别系统、梯子名称和版本。装�
 ### Mac 上使用 Clash Verge Rev
 
 1. **看 TUN 是否已经生效。** Agent 查运行中核心的 TUN 状态、路由和所选节点。Mac 上有过界面显示 TUN 已开、实际核心未启用的报告。免登录浏览器检查如有对应连接记录，也可核对这一次网页请求走的路径。[Clash Verge Rev 用户实报](https://github.com/clash-verge-rev/clash-verge-rev/issues/8392)
-2. **按平时用的 Claude Code 入口查设置。** 点桌面端 **Code** 的，核对本地会话实际联网程序是否在保护范围内。在终端输入 `claude` 的，核对日常启动方式、代理地址和端口、实际监听者，以及哪些目的地会绕过代理。若已有能对应到这个入口和当前配置的连接记录，可用来确认当时的正常路径。没有记录就交付配置核对结果，无需打开 Claude 或登录。若要改代理，说明影响和撤销办法，经同意再备份、修改。原有第三方服务先保留。[按实际入口核对](./AGENT-GUIDE.md#target-entry) · [Claude Code 代理说明](https://code.claude.com/docs/en/network-config#proxy-configuration)
-3. **看掉线时谁拦直连。** 若已有 LuLu 等出站过滤器，可查已有记录，核对规则是否允许目标程序连已确认的本机代理、能否拦住其余外连。还要看代理上游失效时是否允许直连。LuLu 的全局本机连接放行可能优先于应用规则，改前要说清对其他软件的影响。Safari 授权也在保护范围时，单独核对其实际联网进程。进程归属不清就写“Safari 保护范围未确认”，保留共享 WebKit 设置。[LuLu 说明](https://objective-see.org/products/lulu.html) · [本机连接开关](https://github.com/objective-see/LuLu/issues/809) · [WebKit 网络进程](https://docs.webkit.org/Deep%20Dive/Architecture/WebKit2.html)
+2. **找到平时用的入口由哪个程序联网。** 点桌面端 **Code** 的，查已安装的应用、辅助程序和已有连接记录。在终端输入 `claude` 的，沿日常启动方式找到实际程序，核对代理地址、端口、监听者及绕过代理的目的地。已有记录能对应到该入口和当前配置时，可用来核实当时的正常路径。没有记录，仍可按程序路径核对规则，无需打开或登录 Claude。原有第三方服务先保留。[按实际入口核对](./AGENT-GUIDE.md#target-entry) · [Claude Code 代理说明](https://code.claude.com/docs/en/network-config#proxy-configuration)
+3. **核对并补齐阻止直连的规则。** 已有 LuLu 等出站过滤器时，查生效规则是否允许目标程序连已确认的本机代理、能否拦住其余外连。还要查代理上游失效时是否会转为直连。有缺口就按上面的许可范围处理，再读回目标程序、允许和阻断的范围及启用状态。LuLu 的全局本机连接放行可能优先于应用规则，改前要说清对其他软件的影响。Safari 授权也在保护范围时，用已有记录核对联网进程归属。查后仍只能识别共享 WebKit 进程，就标明 Safari 保护未确认，保留共享设置。[LuLu 说明](https://objective-see.org/products/lulu.html) · [本机连接开关](https://github.com/objective-see/LuLu/issues/809) · [WebKit 网络进程](https://docs.webkit.org/Deep%20Dive/Architecture/WebKit2.html)
 
-Agent 没权限时，一次只带你做一个动作，说出在哪里点、看到什么、找不到怎么办。没有合适的出站过滤器时，说明客户端自身能覆盖哪些场景，只核对过代理设置就写明这一点。需要安装扩展或管理员授权，先交代影响和回退，系统密码只在 Mac 自己的授权窗口输入。macOS 防火墙设置主要管入站。VPN 建立隧道所需的控制连接、DHCP、热点认证等有平台例外，不能把 VPN 自己也设成“必须先经自身隧道”。[Apple VPN 路由说明](https://developer.apple.com/documentation/networkextension/routing-your-vpn-network-traffic) · [Mac 防火墙说明](https://support.apple.com/guide/mac-help/block-connections-to-your-mac-with-a-firewall-mh34041/mac)
+Agent 遇到系统权限提示时，会告诉你在本机哪个窗口点哪一项、成功后能看到什么。你操作后，它接着做并核对结果。系统密码只在 Mac 自己的授权窗口输入。查明现有客户端和过滤器都无法落实按程序保护时，列出哪些场景仍可能直连，以及可由你另行决定的方案。macOS 防火墙设置主要管入站。VPN 建立隧道所需的控制连接、DHCP、热点认证等有平台例外，不能把 VPN 自己也设成“必须先经自身隧道”。[Apple VPN 路由说明](https://developer.apple.com/documentation/networkextension/routing-your-vpn-network-traffic) · [Mac 防火墙说明](https://support.apple.com/guide/mac-help/block-connections-to-your-mac-with-a-firewall-mh34041/mac)
 
 <a name="verify"></a>
 
@@ -55,7 +55,7 @@ Agent 没权限时，一次只带你做一个动作，说出在哪里点、看�
 | 退出客户端 | 关窗口和退出后台核心有何区别，核心停止后哪条规则仍能保护程序。 |
 | 重启 | 分别查客户端重启和电脑开机时，哪些保护会自动生效，目标程序是否可能更早启动。 |
 
-能从有效设置确认的写“配置已核对”，附上对应规则。能看出规则漏掉目标或允许直连的，单列“配置有缺口”，说明影响。只有开关截图、无法查到有效设置的，写“配置未确认”。没观察过实际故障，就说明“该场景未实测”。Agent 完成可安全进行的核对即可交付。
+回执逐项写明实际联网程序、对应的生效规则和覆盖范围。只有开关截图，就继续找生效设置或带你到本机查看。发现漏掉的程序或允许直连的路径，就回到第二步处理，再核对。约定的规则都已生效，写“配置已核对”。没观察过实际故障，另写“该场景未实测”。你明确只查时交付检查结果。如果你明确不改，或查明产品、权限确实受限，列明剩余缺口、依据和影响，标注“配置未完成”。
 
 如果你另外要求专项演练，再约定隔离环境、测试范围和离线恢复办法，经你确认后进行。测试只用受控地址和临时假凭据，并由隔离环境限制外连。聊天失联时，恢复卡上要能查到由谁恢复、何时恢复以及怎样确认恢复成功。终端用户已有上述条件、原生 CLI 和 Python 3.8 或以上时，可用[本机代理演示](./cli-proxy-check.py)，结果记「隔离模拟」。
 
