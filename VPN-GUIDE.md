@@ -4,15 +4,15 @@
 
 ## 第一步，认出正在用的梯子，先查环境
 
-比如你让 Codex 帮你配 Claude Code，先用现有浏览器免登录查环境。查完就看这款梯子的断线保护。到验证时才区分桌面和终端，测你实际使用的 **Claude Code 发出的新连接**。[按实际入口验证](./AGENT-GUIDE.md#target-entry)
+比如你让 Codex 帮你配 Claude Code，先用现有浏览器免登录查环境。接着 Agent 核对代理和断线保护，入口不清楚才问你平时点桌面应用里的 **Code**，还是在终端输入 `claude`。整个设置和交付过程都可以保持 Claude 关闭。[按实际入口核对](./AGENT-GUIDE.md#target-entry)
 
-**为什么还会用到浏览器？** 日常浏览器用来打开 IPPure，读两个域名的出口、环境分、出口 IP 风险系数、DNS 和 WebRTC。用它测分不会自动把整个浏览器加入断线演练。以后 Claude Code 弹出网页让你登录，那一步由打开网页的浏览器联网。如果你也要求授权或使用网页版时不能直连，就把那个浏览器一起保护、单独验证。按应用设置通常也会影响它的其他标签页。[免登录检查表](./AGENT-GUIDE.md#network-check) · [Claude Code 登录说明](https://code.claude.com/docs/en/authentication#log-in-to-claude-code)
+**为什么还会用到浏览器？** 日常浏览器用来打开 IPPure，读两个域名的出口、环境分、出口 IP 风险系数、DNS 和 WebRTC。这些结果只代表这个浏览器。以后 Claude Code 弹出网页让你登录，那一步由打开网页的浏览器联网。如果你也要求授权或使用网页版时不能直连，就把那个浏览器一起保护、单独核对。按应用设置通常也会影响它的其他标签页。[免登录检查表](./AGENT-GUIDE.md#network-check) · [Claude Code 登录说明](https://code.claude.com/docs/en/authentication#log-in-to-claude-code)
 
 Agent 能看你的电脑就先只读识别系统、梯子名称和版本。装了好几款时，只问“你平时点哪个应用的连接按钮？”如果它只能在线聊天，由你在自己电脑上查看。找不到名称时，发一张平时连接页或“关于”页的截图，遮住账号、订阅地址、二维码和完整 IP。
 
 | 你看到的情况 | 下一步 |
 | --- | --- |
-| 有独立梯子 | 已连接就记下模式和节点。若当前已断开，而且你只想查现状，就记“未连接，代理路径待测”。你准备测试连接时，再点平时的“连接”按钮，让 Agent 核对目标程序走了哪里。 |
+| 有独立梯子 | 已连接就记下模式和节点。当前已断开就记“未连接，当前出口未测”，先查能看到的设置。 |
 | 只有浏览器扩展 | 先查它覆盖哪个浏览器。要用 Claude Code 或桌面端，再单独确认它有没有可用的代理入口。 |
 | 不知道用的是哪款，或电脑由单位管理 | 在系统设置搜索“VPN”，记下连接名称。找不到就看平时用的应用。受单位管理的设置由管理员确认。确实没装梯子时仍可先盘点，选用产品和安装另行确认。 |
 
@@ -20,34 +20,44 @@ Agent 能看你的电脑就先只读识别系统、梯子名称和版本。装�
 
 先查对应系统和版本的官方说明，沿用你已经选好的保护范围。**只想保护指定程序时，其他软件仍要能联网。** 若某个开关会让整台电脑断网，Agent 应说明影响。你接受并确认具体改动后才备份、修改。你只接受按程序保护，就保留原开关，继续能做的检查。
 
-**第一处可能让聊天掉线的改动之前，就把恢复卡留在本机。** 让 Agent 写下当前客户端、原模式和节点、改动顺序、已完成到哪一步，以及失联后谁能在本机点哪里恢复。先找到对应按钮或演练回退入口，每完成一项就勾一项。用正在聊天的浏览器改网络时，先准备好离线能执行的步骤。中途失联，按卡片核对并恢复已生效的改动，回到聊天后先核实现状再续做。暂时无法离线恢复，就先做其余只读项。[Mac 回退清单](#mac-rollback)
+**有可能影响日常上网或让聊天掉线的改动，先留一张离线恢复卡。** 请 Agent 写下原模式、节点、本次要改的设置，以及失联后谁能在本机点哪里恢复。每改好一项就勾一项，失联时按卡片恢复已生效的改动。只读核对可以直接进行。[Mac 回退清单](#mac-rollback)
 
 | 你正在用的产品 | Agent 带你核对什么 |
 | --- | --- |
 | **Mac 上的 Clash Verge Rev** | 先按下面的三步核对 TUN 是否接管、Claude 程序经哪条路联网、故障时由什么拦住直连。 |
 | **Windows 上的 Clash Verge Rev** | 核对本机端口、实际程序和防火墙规则，再检查代理自身会不会回退到直连。[Windows 实测配置](./AGENT-GUIDE.md#windows-example) |
-| **Mac 上的 ExpressVPN** | 在支持的版本里，**Profile → Settings → Internet Kill Switch** 下的 `Enable when connected` 针对意外掉线，`Enable at all times` 会在手动断开后也拦整机。只保几个程序时，先查看该版的按应用分流设置能否选中目标和“只通过 VPN”。无法选中你使用的桌面 Code 或终端联网进程时，保留原设置，继续检查该入口的正常连接，只把缺少的断线保护列为待处理。[Mac 官方指南](https://www.expressvpn.com/support/vpn-setup/app-for-mac-os/) · [按应用分流](https://www.expressvpn.com/support/knowledge-hub/split-tunneling-desktop/) |
-| **Mac 上的 Astrill** | 查看 **Privacy → Internet Kill switch**。官方将退出后仍按应用保护的 App Guard 列为 Windows 功能。Mac 的手动断开、退出和开机窗口要分别测，单开 OpenWeb 不能证明已阻断。[官方功能](https://www.astrill.com/features/kill-switch) · [平台差异](https://www.astrill.com/blog/vpn-kill-switch-vs-app-guard/) |
+| **Mac 上的 ExpressVPN** | 在支持的版本里，**Profile → Settings → Internet Kill Switch** 下的 `Enable when connected` 针对意外掉线，`Enable at all times` 会在手动断开后也拦整机。只保几个程序时，查看该版的按应用分流能否选中实际联网的程序和“只通过 VPN”。找不到对应选项，就说明这版客户端能确认的范围，再查已有的其他保护。[Mac 官方指南](https://www.expressvpn.com/support/vpn-setup/app-for-mac-os/) · [按应用分流](https://www.expressvpn.com/support/knowledge-hub/split-tunneling-desktop/) |
+| **Mac 上的 Astrill** | 查看 **Privacy → Internet Kill switch**。官方将退出后仍按应用保护的 App Guard 列为 Windows 功能。Mac 上须分别核对手动断开、退出和开机首次连接前的保护设置，仅凭 OpenWeb 已开启无法判断这些时段。[官方功能](https://www.astrill.com/features/kill-switch) · [平台差异](https://www.astrill.com/blog/vpn-kill-switch-vs-app-guard/) |
 | **快连、飞鲤或其他客户端** | 先看“关于”和设置页。查不到该版本资料，可以问客服：“我用 ___ 系统、___ 版本。能只保护指定程序吗？意外掉线、手动断开、退出和开机首次连接前，分别会怎样？”等答复期间先做正常出口等检查。 |
 
 <a name="mac-clash"></a>
 
 ### Mac 上使用 Clash Verge Rev
 
-1. **先看 TUN 有没有接管这次请求。** 在当前模式和节点下发一个新的测试请求，Agent 核对运行中核心的 TUN 状态、路由和该请求的连接记录。Mac 上有过界面显示 TUN 已开、实际核心未启用的报告。如果只有通过本机代理的请求成功，就只记录这条代理路径。[Clash Verge Rev 用户实报](https://github.com/clash-verge-rev/clash-verge-rev/issues/8392)
-2. **看实际用的 Claude Code 走哪条路。** 两种入口都要核对所选节点和新连接记录。点桌面应用的，在 **Code** 本地会话里发新请求，停在登录页就记为待测。在终端输入 `claude` 的，核对平时的启动方式、实际监听的本机代理地址和端口，以及哪些目的地会绕过代理。若需修改终端版代理，说明影响和撤销办法，经同意再备份、修改，重开终端版验证。原有第三方服务先保留。[按实际入口验证](./AGENT-GUIDE.md#target-entry) · [Claude Code 代理说明](https://code.claude.com/docs/en/network-config#proxy-configuration)
-3. **再看掉线时由谁拦。** 如果已有 LuLu 等出站过滤器，先用它的连接记录找出实际发请求的程序。能准确识别时，再评估只允许该程序连接已核实的本机代理、阻断其余外连，并核对代理上游失效时也不会改走直连。LuLu 的全局本机连接放行可能优先于应用规则，修改前要说明对其他软件的影响。Safari 授权也在保护范围时，单独核对网页请求的归属。认不出 Safari 的联网进程，就把 Safari 标为待验，保留共享 WebKit 设置。如果你要求这次授权也受保护，先把授权留到 Safari 验证通过后；期间继续做 Claude Code 能独立完成的检查。[LuLu 说明](https://objective-see.org/products/lulu.html) · [本机连接开关](https://github.com/objective-see/LuLu/issues/809) · [WebKit 网络进程](https://docs.webkit.org/Deep%20Dive/Architecture/WebKit2.html)
+1. **看 TUN 是否已经生效。** Agent 查运行中核心的 TUN 状态、路由和所选节点。Mac 上有过界面显示 TUN 已开、实际核心未启用的报告。免登录浏览器检查如有对应连接记录，也可核对这一次网页请求走的路径。[Clash Verge Rev 用户实报](https://github.com/clash-verge-rev/clash-verge-rev/issues/8392)
+2. **按平时用的 Claude Code 入口查设置。** 点桌面端 **Code** 的，核对本地会话实际联网程序是否在保护范围内。在终端输入 `claude` 的，核对日常启动方式、代理地址和端口、实际监听者，以及哪些目的地会绕过代理。若已有能对应到这个入口和当前配置的连接记录，可用来确认当时的正常路径。没有记录就交付配置核对结果，无需打开 Claude 或登录。若要改代理，说明影响和撤销办法，经同意再备份、修改。原有第三方服务先保留。[按实际入口核对](./AGENT-GUIDE.md#target-entry) · [Claude Code 代理说明](https://code.claude.com/docs/en/network-config#proxy-configuration)
+3. **看掉线时谁拦直连。** 若已有 LuLu 等出站过滤器，可查已有记录，核对规则是否允许目标程序连已确认的本机代理、能否拦住其余外连。还要看代理上游失效时是否允许直连。LuLu 的全局本机连接放行可能优先于应用规则，改前要说清对其他软件的影响。Safari 授权也在保护范围时，单独核对其实际联网进程。进程归属不清就写“Safari 保护范围未确认”，保留共享 WebKit 设置。[LuLu 说明](https://objective-see.org/products/lulu.html) · [本机连接开关](https://github.com/objective-see/LuLu/issues/809) · [WebKit 网络进程](https://docs.webkit.org/Deep%20Dive/Architecture/WebKit2.html)
 
-Agent 没权限时，一次只带你做一个动作，说出在哪里点、看到什么、找不到怎么办。没有合适的出站过滤器时，先交付已确认的代理路径，说明哪些故障还没有阻断机制。需要安装扩展或管理员授权，先交代影响和回退；系统密码只在 Mac 自己的授权窗口输入。macOS 防火墙设置主要管入站。VPN 建立隧道所需的控制连接、DHCP、热点认证等有平台例外，不能把 VPN 自己也设成“必须先经自身隧道”。[Apple VPN 路由说明](https://developer.apple.com/documentation/networkextension/routing-your-vpn-network-traffic) · [Mac 防火墙说明](https://support.apple.com/guide/mac-help/block-connections-to-your-mac-with-a-firewall-mh34041/mac)
+Agent 没权限时，一次只带你做一个动作，说出在哪里点、看到什么、找不到怎么办。没有合适的出站过滤器时，说明客户端自身能覆盖哪些场景，只核对过代理设置就写明这一点。需要安装扩展或管理员授权，先交代影响和回退，系统密码只在 Mac 自己的授权窗口输入。macOS 防火墙设置主要管入站。VPN 建立隧道所需的控制连接、DHCP、热点认证等有平台例外，不能把 VPN 自己也设成“必须先经自身隧道”。[Apple VPN 路由说明](https://developer.apple.com/documentation/networkextension/routing-your-vpn-network-traffic) · [Mac 防火墙说明](https://support.apple.com/guide/mac-help/block-connections-to-your-mac-with-a-firewall-mh34041/mac)
 
 <a name="verify"></a>
 
-## 第三步，先约好失联时怎么恢复，再测断线
+## 第三步，核对六种场景，拿到结果
 
-1. **连着梯子先试一次。** 让要保护的程序发一个免登录的新请求，确认经过预期代理。测 Claude Code 就认它自己的请求。该版本若必须登录才能产生可归属的请求，把正式验证列为待测。选用终端入口且已有原生 Claude Code 和 Python 3.8 或以上时，Agent 可选用[本机代理演示](./cli-proxy-check.py)。例如在 Mac 的仓库目录运行 `python3 ./cli-proxy-check.py "/原生 Claude 程序的实际绝对路径"`，路径由 Agent 核实并填入。虚构凭据下预期看到“代理正常时成功、停止时连接失败、恢复后成功”，记为“隔离模拟”。只有文档附件、缺少工具，或受单位管理且无法核实测试进程的隔离条件时，就跳过演示。日常梯子和六个真实故障场景另验。
-2. **断线前留一张能离线看的恢复卡。** Agent 写清本轮目标和场景、谁在聊天断开时发请求并留记录、多久后重连、去哪里恢复原模式和节点。你先找到按钮并截图。使用独立本机任务时，连着网络先演练它能记录、能恢复。若提供帮助的 Agent 就是待测的 Claude Code，更要安排另一种本机执行方式。安排不了记录或恢复，只做正常联网检查。
-3. **同意后，一次只测一个场景。** 意外掉线、切节点、换热点、手动断开、退出、重启分别记。**只保护指定程序**时，先选同机一个未受保护且正常时能联网的软件。在同一故障窗口填两栏：① 目标程序的新连接是否被拦或经已核实的代理成功；② 对照软件能否新发一次联网请求。两栏都符合且恢复复测成功，才能报该场景符合范围。全局 TUN 下对照软件也可能断网，照实记录，并核对底层网络是否仍可用。没有同机对照证据就写“范围未验证”。若已选择**整机断网**，用独立证据确认底层网络仍可用，在同机另选一款不属例外的软件发新请求，按产品承诺核对阻断及例外。只验证了哪些程序和协议，就只报告那些结果。发现目标实际直连就立即停测、恢复。停 TUN、关窗口后都要核对核心是否仍在，重启客户端和电脑冷启动分开测。[六场景验收表](./AGENT-GUIDE.md#six-scenarios)
-4. **到点自行恢复。** 按截图恢复原模式和节点，由同一目标程序再次发请求，确认出口恢复后回到聊天说“已恢复”。只有聊天断线或网页报错、故障时没有目标程序的请求记录，就注明该场景尚未验证，下次只补这一项。
+请 Agent 按当前生效的配置逐项说明保护能覆盖到哪里。常规验收保持现有网络状态，不用真实账号发请求，也不故意断网。你不必打开 Claude 或登录。[六场景核对表](./AGENT-GUIDE.md#six-scenarios)
+
+| 场景 | 不动日常网络也能查什么 |
+| --- | --- |
+| 意外掉线 | 上游不可用时，什么规则能拦住目标程序外连，代理本身是否会回退直连。 |
+| 切节点 | 当前能选哪些节点，切换时是否有直连备选，应用的出站规则是否持续生效。 |
+| 换热点 | 保护规则覆盖哪些网卡和网络类型，是否仅限当前 Wi-Fi。 |
+| 手动断开 | 客户端的断线保护是否覆盖主动断开，独立的应用规则是否仍有效。 |
+| 退出客户端 | 关窗口和退出后台核心有何区别，核心停止后哪条规则仍能保护程序。 |
+| 重启 | 分别查客户端重启和电脑开机时，哪些保护会自动生效，目标程序是否可能更早启动。 |
+
+能从有效设置确认的写“配置已核对”，附上对应规则。能看出规则漏掉目标或允许直连的，单列“配置有缺口”，说明影响。只有开关截图、无法查到有效设置的，写“配置未确认”。没观察过实际故障，就说明“该场景未实测”。Agent 完成可安全进行的核对即可交付。
+
+如果你另外要求专项演练，再约定隔离环境、测试范围和离线恢复办法，经你确认后进行。测试只用受控地址和临时假凭据，并由隔离环境限制外连。聊天失联时，恢复卡上要能查到由谁恢复、何时恢复以及怎样确认恢复成功。终端用户已有上述条件、原生 CLI 和 Python 3.8 或以上时，可用[本机代理演示](./cli-proxy-check.py)，结果记「隔离模拟」。
 
 ## 日常怎么用，怎样回退
 
@@ -55,7 +65,7 @@ Agent 没权限时，一次只带你做一个动作，说出在哪里点、看�
 
 <a name="mac-rollback"></a>
 
-**Mac 的离线回退清单。** 第一次改动前，请 Agent 按本机情况填好以下几行。普通设置记“去哪里找、原值或原先没有、本次改成什么、是否已生效”。凭据沿用原来的凭据库或安全存储。卡片和备份清单对敏感字段只记设置位置，无法无损恢复的字段暂缓修改。需要撤销时，先退出受保护程序、暂停相关自动化，再按表中顺序处理。
+**Mac 的离线回退清单。** 可能影响日常联网的改动或另行同意的专项演练开始前，请 Agent 按本机情况填好以下几行。普通设置记“去哪里找、原值或原先没有、本次改成什么、是否已生效”。凭据沿用原来的凭据库或安全存储。卡片和备份清单对敏感字段只记设置位置，无法无损恢复的字段暂缓修改。需要撤销时，先退出受保护程序、暂停相关自动化，再按表中顺序处理。
 
 | 本次动过哪一层 | 撤销时按此顺序操作 |
 | --- | --- |

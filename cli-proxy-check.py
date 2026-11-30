@@ -1,5 +1,5 @@
 """用原生 Claude Code 和两个回环端口做免登录演练，需要已有 Python 3.8+。
-由 Agent 核实二进制和 --bare 等参数后运行。受组织策略强制指定网关或无法确认隔离条件时跳过。
+仅用于已限制进程外连的隔离环境。由 Agent 核实二进制、--bare 等参数和隔离条件后运行。
 """
 
 import argparse
@@ -161,7 +161,7 @@ def main():
         reason = "测试 CLI 未在 20 秒内完成。" if isinstance(error, subprocess.TimeoutExpired) else str(error)
         print("本地模拟未验证：" + reason, file=sys.stderr)
         return 2
-    print("本地模拟符合预期。生产代理、系统过滤规则和六种真实故障仍需分别验证。")
+    print("本地 CLI 回环模拟符合预期。结果仅覆盖本次测试条件。")
     return 0
 
 
