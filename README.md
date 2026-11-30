@@ -12,7 +12,7 @@
 2. [**从来没用过 Claude**](./AGENT-GUIDE.md#route-2)
 3. [**现在正在使用 Claude**](./AGENT-GUIDE.md#route-3)
 
-选好后，Agent 就开始查环境。默认按你要用 **Claude Code 做 Agent** 来设置。桌面应用里的 Code 和终端里的 Claude Code 都可以，现在不用选。比如你让 Codex 帮忙，Codex 负责带你操作，最后验证你实际用的 Claude Code。只能聊天的 Agent 会告诉你在自己电脑上点哪里，一次做一步。
+这份指南帮你检查和设置 Claude Code 的网络环境。选好使用情况后，Agent 就开始查环境。桌面应用里的 Code 和终端里的 Claude Code 都可以，现在不用选。比如你让 Codex 帮忙，Codex 负责带你操作，最后验证你实际用的 Claude Code。只能聊天的 Agent 会告诉你在自己电脑上点哪里，一次做一步。
 
 也可以把自己的情况和仓库链接一起发给 Agent：
 
