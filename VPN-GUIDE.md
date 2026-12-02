@@ -20,7 +20,7 @@ Agent 能看你的电脑就先只读识别系统、梯子名称和版本。装�
 
 先查对应系统和版本的官方说明，再核对本机生效的规则。**只想保护指定程序时，其他软件仍要能联网。** 如果客户端只有整机开关，Agent 会继续查本机能否给目标程序单独设出站规则。已有你的具体许可，就备份、补齐规则并读回生效值。需要新的许可时，Agent 会说清要改哪个程序、影响和回退方法，请你确认。安装新软件或改用整机保护也要得到你的明确同意。
 
-**有可能影响日常上网或让聊天掉线的改动，先留一张离线恢复卡。** 请 Agent 写下原模式、节点、本次要改的设置，以及失联后谁能在本机点哪里恢复。每改好一项就勾一项，失联时按卡片恢复已生效的改动。只读核对可以直接进行。[Mac 回退清单](#mac-rollback)
+**有可能影响日常上网或让聊天掉线的改动，先留一张离线恢复卡。** Agent 会告诉你这张卡在你电脑上的具体位置，让你在改动前打开它。卡上写好原模式和节点、本次改什么、聊天掉线后何时点哪里恢复。每改好一项就勾一项。恢复后回到原聊天说“已恢复”，Agent 核对已生效的改动，从中断处继续。只读核对可以直接进行。[Mac 回退清单](#mac-rollback)
 
 | 你正在用的产品 | Agent 带你核对什么 |
 | --- | --- |
@@ -38,7 +38,9 @@ Agent 能看你的电脑就先只读识别系统、梯子名称和版本。装�
 2. **找到平时用的入口由哪个程序联网。** 点桌面端 **Code** 的，查已安装的应用、辅助程序和已有连接记录。在终端输入 `claude` 的，沿日常启动方式找到实际程序，核对代理地址、端口、监听者及绕过代理的目的地。已有记录能对应到该入口和当前配置时，可用来核实当时的正常路径。没有记录，仍可按程序路径核对规则，无需打开或登录 Claude。原有第三方服务先保留。[按实际入口核对](./AGENT-GUIDE.md#target-entry) · [Claude Code 代理说明](https://code.claude.com/docs/en/network-config#proxy-configuration)
 3. **核对并补齐阻止直连的规则。** 已有 LuLu 等出站过滤器时，查生效规则是否允许目标程序连已确认的本机代理、能否拦住其余外连。还要查代理上游失效时是否会转为直连。有缺口就按上面的许可范围处理，再读回目标程序、允许和阻断的范围及启用状态。LuLu 的全局本机连接放行可能优先于应用规则，改前要说清对其他软件的影响。Safari 授权也在保护范围时，用已有记录核对联网进程归属。查后仍只能识别共享 WebKit 进程，就标明 Safari 保护未确认，保留共享设置。[LuLu 说明](https://objective-see.org/products/lulu.html) · [本机连接开关](https://github.com/objective-see/LuLu/issues/809) · [WebKit 网络进程](https://docs.webkit.org/Deep%20Dive/Architecture/WebKit2.html)
 
-Agent 遇到系统权限提示时，会告诉你在本机哪个窗口点哪一项、成功后能看到什么。你操作后，它接着做并核对结果。系统密码只在 Mac 自己的授权窗口输入。查明现有客户端和过滤器都无法落实按程序保护时，列出哪些场景仍可能直连，以及可由你另行决定的方案。macOS 防火墙设置主要管入站。VPN 建立隧道所需的控制连接、DHCP、热点认证等有平台例外，不能把 VPN 自己也设成“必须先经自身隧道”。[Apple VPN 路由说明](https://developer.apple.com/documentation/networkextension/routing-your-vpn-network-traffic) · [Mac 防火墙说明](https://support.apple.com/guide/mac-help/block-connections-to-your-mac-with-a-firewall-mh34041/mac)
+遇到系统授权窗口时，Agent 会在回复开头写出你刚确认的改动、对应的窗口和按钮，以及成功后会看到什么。看到预期结果就在原聊天回“已完成”，Agent 会核对规则。窗口或按钮对不上，先停在当前页，回报窗口标题。系统密码只在 Mac 自己的授权窗口输入。
+
+查明现有客户端和过滤器都无法落实按程序保护时，列出哪些场景仍可能直连，以及可由你另行决定的方案。macOS 防火墙设置主要管入站。VPN 建立隧道所需的控制连接、DHCP、热点认证等有平台例外，不能把 VPN 自己也设成“必须先经自身隧道”。[Apple VPN 路由说明](https://developer.apple.com/documentation/networkextension/routing-your-vpn-network-traffic) · [Mac 防火墙说明](https://support.apple.com/guide/mac-help/block-connections-to-your-mac-with-a-firewall-mh34041/mac)
 
 <a name="verify"></a>
 
