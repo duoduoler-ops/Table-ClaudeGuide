@@ -30,7 +30,7 @@
 
 **3．现在正在使用 Claude。** 沿用平时的配置、浏览器资料和登录，记录已有网关、代理模式和节点。完成免登录检查后，查看该入口已有的连接记录，再按下文核对保护规则。
 
-**三条路线查完环境，都接着把断线保护配到用户要用的程序上。** 直接核对[实际入口](#target-entry)已有的保护，按第 2 步备份并补齐获准的改动，读回生效规则，再[交付日常用法和回退方法](#delivery)。新用户在设置交付后自行决定是否注册或登录。已暂停账号按路线 1 保留原账号和申诉资料。服务可用地区以[官方范围](https://www.anthropic.com/legal/supported-regions)为准。
+**三条路线查完环境，都接着核对实际使用的程序。** 找到[实际入口](#target-entry)，把[关闭 Claude Code 遥测](#telemetry)和断线保护一并纳入本机方案。按第 2 步备份并落实获准的改动，读回设置和保护规则，再[交付日常用法和回退方法](#delivery)。新用户在设置交付后自行决定是否注册或登录。已暂停账号按路线 1 保留原账号和申诉资料。服务可用地区以[官方范围](https://www.anthropic.com/legal/supported-regions)为准。
 
 **轮到用户操作时，把“现在请你做什么”写在回复第一行。** 一次交代一个能做完的动作，把可点击的链接或已核实的菜单放在动作旁边，写明看到什么算完成、回这条聊天发什么。若需要截图，指明截哪个区域、遮住什么；用户已经发过图，就用图上能看见的文字或位置指给他。界面不同时，请他回报当前看到的标题或提示。简短说一句收到后你会接着做什么。已查结果放在动作之后，技术明细按需展开。能自行完成的检查直接继续，已有的截图和许可直接沿用。
 
@@ -114,16 +114,24 @@
 
 **第一项可能影响聊天的改动之前**，把离线步骤交到用户手里，写明失联后谁接手、到何时恢复、在哪点回原设置。每落实一项本地记一项。若写到一半失联，先保持敏感程序关闭，按记录核对实际生效的部分，仅撤销本次已生效且需要撤销的修改。重连后先读记录再续做。没法安排离线接手时，只暂缓可能中断聊天的写入。Mac 可按[本机回退清单](./VPN-GUIDE.md#mac-rollback)填写。
 
-**可选：整理已安装的 Claude Code。** 用户有旧配置、明确要整理时，按以下顺序操作。固定版 cc-clean 提供盘点和备份思路，其文件备份工具面向 macOS／POSIX。Windows 使用本机备份方法即可。[cc-clean v0.2.2](https://github.com/luwill/cc-clean/blob/0be9fdafa4fdd7894997db8335eaa47720c36627/README.md)
+<a name="telemetry"></a>
+
+**Claude Code 遥测。** 对本机终端和桌面应用里的本地 Code 会话，三条路线都默认建议关闭使用统计和自动错误报告。先查当前状态，把实际需改的项目放进本轮确认。告诉用户，关闭使用统计可能影响 Remote Control（远程控制）；若要保留这项功能，可以只关闭自动错误报告。已有具体许可直接做，两项已关就沿用。[官方数据使用说明](https://code.claude.com/docs/en/data-usage#telemetry-services)
+
+1. **找对配置。** 按所选入口核实实际用户配置目录（含 `CLAUDE_CONFIG_DIR`）。默认 macOS 为 `~/.claude/settings.json`，Windows 为 `%USERPROFILE%\.claude\settings.json`。检查该入口的启动环境、项目设置、受管策略是否覆盖这两项，仅读取所需字段。桌面本地 Code 还要核对所选本地环境。用户级设置会影响共用它的本地入口和项目，确认前说明范围。用户只同意改某一入口时，选该入口支持的较小范围（如桌面保存的本地环境），并按实际范围验收。网页、桌面普通聊天及远程运行环境各自独立。目标入口还没装就先做能做的项目，经同意装好后再设置。[配置范围](https://code.claude.com/docs/en/settings) · [桌面本地会话](https://code.claude.com/docs/en/desktop#set-environment-variables-for-local-sessions)
+2. **只合并获准的键。** 备份原值或记下原先缺失。使用统计对应 `env.DISABLE_TELEMETRY`，自动错误报告对应 `env.DISABLE_ERROR_REPORTING`。新写入时均用 JSON 字符串 `"1"`。当前官方版本对这两个变量都按非空判断，已有的 `"0"` 或 `"false"` 也表示关闭。保留同一 `env` 中的代理、网关和其他字段。只改选定用户的 Claude Code 配置；若受管策略限制，保留策略。临时终端或隔离演练里的值不能作为日常配置的证据。[变量说明](https://code.claude.com/docs/en/env-vars#variables) · [启动环境与设置的优先级](https://code.claude.com/docs/en/settings-reference#how-env-values-interact-with-your-shell)
+3. **读回与恢复。** 重新解析文件，核对获准的值、其他字段和已知覆盖来源。若已有 `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` 在该入口生效，两项均已关闭，沿用原设置；本指南只用上面两个专用开关做新增配置。回执按实际结果写，例如“已为下次本地 Code 会话配置关闭使用统计和自动错误报告”。有覆盖时指出具体受影响的入口和开关，断线保护照常继续。验收无需登录、发送模型请求或中断当前会话。撤销前比对当前值和本次写入值。相符才还原原值或移除本次新增键；若同一键后来又改过，先保留现值，核对差异。
+
+**可选：整理已安装的 Claude Code。** 关闭今后采集时保留已有文件。用户另行要求整理旧记录，才按实际配置目录列出相关文件、大小、用途和恢复方式；只处理清单内获准的项。检查范围内没找到就跳过。固定版 cc-clean 的文件备份工具面向 macOS／POSIX，Windows 沿用本机备份方法。[cc-clean 的清单与恢复办法](https://github.com/luwill/cc-clean/blob/0be9fdafa4fdd7894997db8335eaa47720c36627/cc-clean/references/operations.md)
 
 1. **找到旧配置。** 在用户平时使用的终端定位 `claude`（PowerShell 用 `Get-Command claude -All`，macOS 的 zsh 用 `type -a claude`）。先查 `CLAUDE_CONFIG_DIR` 是否另指定目录，再核对用户和项目的 `settings.json`、`settings.local.json` 以及环境变量。记录 `apiKeyHelper`、`ANTHROPIC_BASE_URL`、`model` 和模型覆盖字段（如 `ANTHROPIC_DEFAULT_OPUS_MODEL`）来自哪里、是否仍在用。密钥及认证变量只查有无；不要执行旧 helper 或把配置原文贴入报告。
-2. **只改用户选中的字段。** 先关闭使用该配置的会话，备份这次要改的设置并比对 SHA-256，记录原本缺失的字段；凭据库和浏览器 Cookie 不纳入备份。移除确认停用的网关、helper 或模型覆盖后，重新读取设置，核对改动前后的字段差异。保留聊天、项目及其 memory、文件历史、CLAUDE.md、Skills、插件、MCP、hooks、浏览器资料以及账号和设备标识。需要撤销时只还原本次所改字段，遇到后续修改先给用户看差异。
+2. **按清单整理。** 对所选文件或字段做本机私有备份，在独立位置确认能还原。动手前再核对目标的 SHA-256 和写入状态。文件已变就重读，另存新备份，保留首次备份和其他字段。任何会话仍在写目标文件，就先保留该文件并继续其余项目。写入方正常退出后，重新核对并备份，再处理。如果带用户操作的正是该会话，先留下本机清单位置，退出后可由另一 Agent 接续。完成后比对未选字段，记录哪些已处理。聊天、项目及其 memory、文件历史、CLAUDE.md、Skills、插件、MCP、hooks、浏览器资料、账号和设备标识默认保留。凭据库和 Cookie 不纳入普通文件备份。回退只恢复选中的内容，遇到后续修改先核对差异。
 3. **单独决定是否退出。** 可先用 `claude auth status | ConvertFrom-Json | Select-Object loggedIn,authMethod` 在 PowerShell 查看本机登录状态和认证方式。其他 shell 可用已有的 JSON 工具同样只选 loggedIn 和 authMethod 两个字段，不把原始 JSON 或账号信息贴入报告。用户确认可以用原方式重新登录并要求退出时，执行 `claude auth logout`，再核对状态。10 月 16 日实测退出后为 `false / none`。设置备份不能恢复登录会话；用户以后自愿在官方入口重新登录，再用同一命令核对所选方式，例如订阅登录通常为 `claude.ai`。这项检查无需发送模型请求。[Claude Code 官方命令](https://code.claude.com/docs/en/cli-reference)
 4. **桌面端另算。** 仅在用户另行要求卸载时，区分桌面应用包、桌面专用会话数据和原生 CLI 目录，先说明哪些本地数据删后无法找回。10 月 20 日案例单独卸载了桌面端，卸载前后核对 CLI 路径、登录方式及文件摘要，原有 CLI 均保留；桌面专用会话没有备份，重新安装只能恢复应用。
 
 **按需设置浏览器和隐私。** 连续使用现有资料，才能比较修改前后差异。用户另想分开工作和个人登录时，Chrome 头像 → 添加资料，可选择不登录 Google 继续；保留旧资料，在新资料中单独测一遍。如果用户选择原教程的 WebRTC Control，先说明可能影响视频通话，经同意后从官方商店安装、固定到工具栏，确认开关已启用。只有需要在无痕窗口使用时才授权该模式，并在相应窗口重测 WebRTC；发生兼容问题可停用或卸载。[扩展商店页](https://chromewebstore.google.com/detail/webrtc-control/fjkmabmdepjfammlpliljpnbhleegehm)
 
-本人自愿登录后，可在账号隐私设置中查看原教程列的 `Location metadata`（粗略位置）和 `Help improve our AI models`（模型改进），看到的名称以实际版本为准，先说明数据用途再由本人选择。系统位置服务和 CLI 的 `DISABLE_TELEMETRY` 各自独立；尤其在共享电脑上，变更整机位置服务会影响别的应用。时区按真实所在地核对，对时还要看最后成功时间。10 月 16 日案例只查到本机时钟来源，没有成功同步记录。[Claude 隐私说明](https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations) · [原教程与日检清单](https://ai-everything.meoo.zone/knowledge/a0daec10-57e5-4bb0-b31b-d64675fda968/page#checklist)
+本人自愿登录后，可在账号隐私设置中查看原教程列的 `Location metadata`（粗略位置）和 `Help improve our AI models`（模型改进），看到的名称以实际版本为准，先说明数据用途再由本人选择。系统位置服务也是独立设置，在共享电脑上变更会影响别的应用。时区按真实所在地核对，对时还要看最后成功时间。10 月 16 日案例只查到本机时钟来源，没有成功同步记录。[Claude 隐私说明](https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations) · [原教程与日检清单](https://ai-everything.meoo.zone/knowledge/a0daec10-57e5-4bb0-b31b-d64675fda968/page#checklist)
 
 <a name="windows-example"></a>
 
